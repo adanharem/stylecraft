@@ -93,12 +93,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $stmt = $conexion->prepare("INSERT INTO usuarios (nombre_completo, usuario, correo, password) VALUES (?, ?, ?, ?)");
                 $stmt->bind_param("ssss", $nombre, $usuario, $correo, $hashed_password);
                 
-                if ($stmt->execute()) {
+                try {
+                    $stmt->execute();
                     set_flash_message("success", "¡Registro exitoso! Ya puedes iniciar sesión.");
-                } else {
-                    if ($conexion->errno == 1062) {
+                } catch (mysqli_sql_exception $e) {
+                    // 1062: el correo o el usuario ya existe (índice único)
+                    if ($e->getCode() === 1062) {
                         set_flash_message("error", "El correo o usuario ya están en uso.");
                     } else {
+                        error_log("Error al registrar usuario: " . $e->getMessage());
                         set_flash_message("error", "Ocurrió un error al registrar.");
                     }
                 }

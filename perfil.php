@@ -30,16 +30,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
                 $stmt_update = $conexion->prepare("UPDATE usuarios SET nombre_completo = ?, usuario = ?, correo = ? WHERE id = ?");
                 $stmt_update->bind_param("sssi", $nombre, $username, $correo, $usuario_id);
                 
-                if ($stmt_update->execute()) {
+                try {
+                    $stmt_update->execute();
                     // Actualizamos la sesión en vivo
                     $_SESSION['user']['name'] = $nombre;
                     $_SESSION['user']['username'] = $username;
                     $_SESSION['user']['email'] = $correo;
                     set_flash_message("success", "Datos personales actualizados correctamente.");
-                } else {
-                    if ($conexion->errno == 1062) {
+                } catch (mysqli_sql_exception $e) {
+                    // 1062: el correo o el usuario ya existe (índice único)
+                    if ($e->getCode() === 1062) {
                         set_flash_message("error", "El correo o el nombre de usuario ya están registrados por otra persona.");
                     } else {
+                        error_log("Error al actualizar perfil: " . $e->getMessage());
                         set_flash_message("error", "Error interno al actualizar el perfil.");
                     }
                 }
