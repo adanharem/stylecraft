@@ -1,0 +1,77 @@
+
+/* ==========================================
+   SISTEMA DE CONTROLES STYLECRAFT (X, ↔, ↻)
+   ========================================== */
+.stk-handle {
+    position: absolute;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    color: white !important;
+    font-size: 16px !important;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 5000 !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    border: 2px solid #fff !important;
+    touch-action: none;
+    transition: transform 0.2s;
+}
+
+.stk-handle:active {
+    transform: scale(1.2);
+}
+
+.handle-del {
+    background: #FF4757 !important; /* Rojo */
+    top: -15px;
+    left: -15px;
+}
+
+.handle-scale {
+    background: #2E86DE !important; /* Azul */
+    bottom: -15px;
+    right: -15px;
+}
+
+.handle-rotate {
+    background: #2ED573 !important; /* Verde */
+    top: -15px;
+    right: -15px;
+}
+
+/* Scroll libre en móviles */
+body, html {
+    touch-action: auto !important;
+}
+
+.main-content {
+    touch-action: auto !important;
+}
+
+.preview-area {
+    touch-action: auto !important;
+}
+
+/* Ocultar botones e UI por defecto */
+.sticker-wrapper .stk-handle {
+    display: none !important;
+}
+.sticker-wrapper {
+    position: absolute;
+    border: 1px solid transparent;
+    cursor: default;
+    touch-action: auto !important;
+}
+
+/* Estado ACTIVO (Estilo Canva) */
+.sticker-wrapper.active {
+    border: 1.5px dashed var(--dorado, #D4AF37);
+    cursor: move;
+}
+.sticker-wrapper.active .stk-handle {
+    display: flex !important;
+}

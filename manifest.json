@@ -1,0 +1,21 @@
+{
+  "name": "StyleCraft App",
+  "short_name": "StyleCraft",
+  "start_url": "/index.php",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#d4af37",
+  "description": "Tu estilo, Nuestra pasión. Crea playeras personalizadas fácilmente.",
+  "icons": [
+    {
+      "src": "static/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "static/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

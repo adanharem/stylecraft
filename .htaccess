@@ -1,0 +1,43 @@
+# Seguridad del servidor Apache - StyleCraft
+Options -Indexes
+
+# Soporte MIME y compresión para modelos 3D GLB/GLTF
+<IfModule mod_mime.c>
+    AddType model/gltf-binary .glb
+    AddType model/gltf+json .gltf
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE model/gltf-binary model/gltf+json text/css application/javascript text/javascript
+</IfModule>
+
+# Caché en navegador para activos estáticos (acelera 3D GLB e imágenes)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType model/gltf-binary "access plus 30 days"
+    ExpiresByType model/gltf+json "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# Proteger archivos sensibles (.env, configuración, utilidades, correo)
+<FilesMatch "^(\.env(\..*)?|config\.php|utils\.php|mail\.php|composer\.(json|lock))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Cabeceras de seguridad adicionales
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

@@ -1,0 +1,32 @@
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Datos de clientes generados por la tienda
+static/uploads/*
+!static/uploads/.gitkeep
+includes/pending_checkouts/
+includes/ratelimit/
+
+# Imágenes subidas desde el panel de administración
+static/img/design_*
+static/img/thumbs/design_*
+
+# Artes del catálogo con fotografías de terceros
+static/img/Cristiano Ronaldo *.png
+static/img/Leo Messi *.png
+static/img/Lamine Yamal *.png
+static/img/Hades66 *.png
+static/img/thumbs/Cristiano Ronaldo *.webp
+static/img/thumbs/Leo Messi *.webp
+static/img/thumbs/Lamine Yamal *.webp
+static/img/thumbs/Hades66 *.webp
+
+# Respaldos y registros
+*.log
+*.zip
+*.bak
+error_log
+.vscode/
+.idea/
